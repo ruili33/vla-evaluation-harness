@@ -99,6 +99,7 @@ class LIBEROBenchmark(StepBenchmark):
         max_steps: int | None = None,
         env_seed: int | None = None,
         quat_no_antipodal: bool = False,
+        only_task_ids: list[int] | None = None,
     ) -> None:
         super().__init__()
         self.suite = suite
@@ -110,6 +111,7 @@ class LIBEROBenchmark(StepBenchmark):
         self.send_state = send_state
         self.absolute_action = absolute_action
         self._max_steps = max_steps
+        self.only_task_ids = only_task_ids
         self._env = None
         self._task_suite = None
         self._current_task_id: int | None = None
@@ -152,6 +154,8 @@ class LIBEROBenchmark(StepBenchmark):
         assert self._task_suite is not None
         tasks = []
         for task_id in range(self._task_suite.n_tasks):
+            if self.only_task_ids is not None and task_id not in self.only_task_ids:
+                continue
             task = self._task_suite.get_task(task_id)
             tasks.append(
                 {

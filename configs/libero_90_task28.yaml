@@ -1,0 +1,23 @@
+# libero_90 task 28 only: close the top drawer of the cabinet (KITCHEN_SCENE5). 50 episodes.
+# Same task semantics as task 0 (KITCHEN_SCENE10) but different scene — tests if our 88% on
+# SCENE10 was scene-specific overfit vs real "close drawer" skill.
+server:
+  url: "ws://localhost:8000"
+
+docker:
+  image: ghcr.io/allenai/vla-evaluation-harness/libero:latest
+
+output_dir: "./results"
+
+benchmarks:
+  - benchmark: "vla_eval.benchmarks.libero.benchmark:LIBEROBenchmark"
+    subname: libero_90_task28
+    mode: sync
+    episodes_per_task: 50
+    max_tasks: 1
+    params:
+      suite: libero_90
+      seed: 7
+      num_steps_wait: 10
+      quat_no_antipodal: true
+      only_task_ids: [28]

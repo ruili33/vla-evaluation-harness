@@ -1,0 +1,22 @@
+# MetaWorld MT10 lite — 10 tasks × 5 episodes = 50 episodes
+# Smoke test for new MT10 head ckpts.
+server:
+  url: "ws://localhost:8000"
+
+docker:
+  image: ghcr.io/local/vla-evaluation-harness/metaworld:latest
+
+output_dir: "./results"
+
+benchmarks:
+  - benchmark: "vla_eval.benchmarks.metaworld.benchmark:MetaWorldBenchmark"
+    subname: metaworld_mt10_lite
+    mode: sync
+    episodes_per_task: 5
+    max_steps: 200
+    params:
+      suite: "mt10"
+      max_episode_steps: 200
+      render_resolution: [256, 256]
+      camera_name: "corner"
+      seed: 7

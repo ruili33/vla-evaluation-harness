@@ -1,0 +1,29 @@
+# libero_spatial + libero_object combined (20 tasks × 50 episodes each).
+# Used for the multi20_easy generalization eval.
+server:
+  url: "ws://localhost:8000"
+
+docker:
+  image: ghcr.io/allenai/vla-evaluation-harness/libero:latest
+
+output_dir: "./results"
+
+benchmarks:
+  - benchmark: "vla_eval.benchmarks.libero.benchmark:LIBEROBenchmark"
+    subname: libero_spatial
+    mode: sync
+    episodes_per_task: 50
+    params:
+      suite: libero_spatial
+      seed: 7
+      num_steps_wait: 10
+      quat_no_antipodal: true
+  - benchmark: "vla_eval.benchmarks.libero.benchmark:LIBEROBenchmark"
+    subname: libero_object
+    mode: sync
+    episodes_per_task: 50
+    params:
+      suite: libero_object
+      seed: 7
+      num_steps_wait: 10
+      quat_no_antipodal: true

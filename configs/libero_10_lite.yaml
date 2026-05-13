@@ -1,0 +1,24 @@
+# LIBERO-10 — reduced 5 eps/task × 10 tasks = 50 episodes
+# Matches libero_spatial_lite.yaml's trimming but points at the libero_10 suite,
+# which has 100% training-data coverage in the current 809-ep cache.
+server:
+  url: "ws://localhost:8000"
+
+docker:
+  image: ghcr.io/allenai/vla-evaluation-harness/libero:latest
+
+output_dir: "./results"
+
+benchmarks:
+  - benchmark: "vla_eval.benchmarks.libero.benchmark:LIBEROBenchmark"
+    subname: libero_10_lite
+    mode: sync
+    episodes_per_task: 5
+    params:
+      suite: libero_10
+      seed: 7
+      num_steps_wait: 10
+      # HDF5 stores ee_ori with robosuite-native (no antipodal) axis-angle;
+      # benchmark default antipodal-normalizes quat → flipped signs near ±π.
+      # Toggle OFF the antipodal branch so eval state matches training.
+      quat_no_antipodal: true

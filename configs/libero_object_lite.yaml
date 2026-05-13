@@ -1,0 +1,19 @@
+# LIBERO Object lite — 5 ep/task × 10 tasks = 50 episodes
+server:
+  url: "ws://localhost:8000"
+
+docker:
+  image: ghcr.io/allenai/vla-evaluation-harness/libero:latest
+
+output_dir: "./results"
+
+benchmarks:
+  - benchmark: "vla_eval.benchmarks.libero.benchmark:LIBEROBenchmark"
+    subname: libero_object_lite
+    mode: sync
+    episodes_per_task: 5
+    params:
+      suite: libero_object
+      seed: 7
+      num_steps_wait: 10
+      quat_no_antipodal: true
